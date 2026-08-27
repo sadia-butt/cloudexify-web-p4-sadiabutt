@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Experience premium fine dining at Aurum, offering culinary masterpieces crafted with the finest artisan ingredients and exceptional service.">
+    <title>Aurum — Fine Dining Experience</title>
+    <!-- Favicon placeholder -->
+    <link rel="icon" href="data:," type="image/x-icon">
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="70">
+
+    <!-- 1. NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-aurum fixed-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand font-playfair fw-bold" href="#heroSection">AURUM</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#heroSection">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menuSection">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#aboutSection">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#myOrdersModal">My Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contactSection">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-link text-light p-0 border-0" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search">
+                        <i class="bi bi-search fs-5"></i>
+                    </button>
+                    <button class="btn btn-link text-light p-0 border-0 position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas" aria-label="Cart">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-gold d-none" id="cartBadge">
+                            0
+                            <span class="visually-hidden">items in cart</span>
+                        </span>
+                    </button>
+                    <div class="dropdown" id="userDropdownContainer">
+                        <button class="btn btn-link text-light p-0 border-0 dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="User Menu">
+                            <i class="bi bi-person-circle fs-5"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#myOrdersModal">My Orders</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">Logout</a></li>
+                        </ul>
+                    </div>
+                    <a href="login.html" class="btn btn-outline-light btn-sm d-none" id="loginNavBtn">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 2. HERO SECTION -->
+        <section class="hero-section vh-100 d-flex align-items-center position-relative" id="heroSection" style="background-image: url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1920&q=80'); background-size: cover; background-position: center;">
+            <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-75"></div>
+            <div class="hero-content container text-center position-relative z-1 text-light">
+                <h1 class="display-1 fw-bold font-playfair mb-4 animate-fade-in-up" style="animation-delay: 0.1s;">An Experience Beyond the <span class="gold-gradient-text">Plate</span></h1>
+                <p class="lead mb-5 fw-light mx-auto animate-fade-in-up" style="max-width: 600px; animation-delay: 0.3s;">Immerse yourself in premium dining, artisan ingredients, and exceptional service.</p>
+                <div class="d-flex justify-content-center gap-3 animate-fade-in-up" style="animation-delay: 0.5s;">
+                    <a href="#menuSection" class="btn btn-gold btn-lg px-4 py-2">Explore Menu</a>
+                    <a href="#contactSection" class="btn btn-gold-outline btn-lg px-4 py-2 text-light border-light">Reserve a Table</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. MENU SECTION -->
+        <section class="menu-section py-5 bg-dark text-light" id="menuSection">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <h2 class="display-4 font-playfair fw-bold mb-3">Our Menu</h2>
+                    <div class="divider bg-gold mx-auto mb-4" style="height: 2px; width: 60px;"></div>
+                    <p class="text-muted">A curation of culinary excellence</p>
+                </div>
+
+                <div class="row mb-4 align-items-center">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <div id="categoryFilters" class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-outline-gold filter-btn active" data-category="all">All</button>
+                            <button class="btn btn-outline-gold filter-btn" data-category="starters">Starters</button>
+                            <button class="btn btn-outline-gold filter-btn" data-category="main course">Main Course</button>
+                            <button class="btn btn-outline-gold filter-btn" data-category="desserts">Desserts</button>
+                            <button class="btn btn-outline-gold filter-btn" data-category="beverages">Beverages</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 d-flex gap-2 justify-content-md-end">
+                        <div class="input-group" style="max-width: 250px;">
+                            <span class="input-group-text bg-dark border-secondary text-light"><i class="bi bi-search"></i></span>
+                            <input type="text" id="menuSearchInput" class="form-control bg-dark border-secondary text-light" placeholder="Search menu...">
+                        </div>
+                        <select id="menuSortSelect" class="form-select bg-dark border-secondary text-light w-auto" aria-label="Sort menu items">
+                            <option value="recommended">Recommended</option>
+                            <option value="price-asc">Price Low-High</option>
+                            <option value="price-desc">Price High-Low</option>
+                            <option value="name-asc">Name A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Menu Grid -->
+                <div id="menuContainer" class="menu-grid row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <!-- JavaScript will inject cards here -->
+                </div>
+
+                <!-- Loading State -->
+                <div id="menuLoadingState" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-2">
+                    <!-- Skeleton Cards x6 -->
+                    <div class="col">
+                        <div class="card card-aurum skeleton-card bg-dark border-secondary">
+                            <div class="skeleton skeleton-img w-100" style="height: 200px; background-color: #333;"></div>
+                            <div class="card-body">
+                                <div class="skeleton skeleton-title mb-3" style="height: 24px; background-color: #333;"></div>
+                                <div class="skeleton skeleton-text mb-2" style="width:80%; height: 16px; background-color: #333;"></div>
+                                <div class="skeleton skeleton-text" style="width:50%; height: 16px; background-color: #333;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Duplicate skeletons below... -->
+                    <div class="col"><div class="card card-aurum skeleton-card bg-dark border-secondary"><div class="skeleton skeleton-img w-100" style="height: 200px; background-color: #333;"></div><div class="card-body"><div class="skeleton skeleton-title mb-3" style="height: 24px; background-color: #333;"></div><div class="skeleton skeleton-text mb-2" style="width:80%; height: 16px; background-color: #333;"></div><div class="skeleton skeleton-text" style="width:50%; height: 16px; background-color: #333;"></div></div></div></div>
+                    <div class="col"><div class="card card-aurum skeleton-card bg-dark border-secondary"><div class="skeleton skeleton-img w-100" style="height: 200px; background-color: #333;"></div><div class="card-body"><div class="skeleton skeleton-title mb-3" style="height: 24px; background-color: #333;"></div><div class="skeleton skeleton-text mb-2" style="width:80%; height: 16px; background-color: #333;"></div><div class="skeleton skeleton-text" style="width:50%; height: 16px; background-color: #333;"></div></div></div></div>
+                    <div class="col"><div class="card card-aurum skeleton-card bg-dark border-secondary"><div class="skeleton skeleton-img w-100" style="height: 200px; background-color: #333;"></div><div class="card-body"><div class="skeleton skeleton-title mb-3" style="height: 24px; background-color: #333;"></div><div class="skeleton skeleton-text mb-2" style="width:80%; height: 16px; background-color: #333;"></div><div class="skeleton skeleton-text" style="width:50%; height: 16px; background-color: #333;"></div></div></div></div>
+                    <div class="col"><div class="card card-aurum skeleton-card bg-dark border-secondary"><div class="skeleton skeleton-img w-100" style="height: 200px; background-color: #333;"></div><div class="card-body"><div class="skeleton skeleton-title mb-3" style="height: 24px; background-color: #333;"></div><div class="skeleton skeleton-text mb-2" style="width:80%; height: 16px; background-color: #333;"></div><div class="skeleton skeleton-text" style="width:50%; height: 16px; background-color: #333;"></div></div></div></div>
+                    <div class="col"><div class="card card-aurum skeleton-card bg-dark border-secondary"><div class="skeleton skeleton-img w-100" style="height: 200px; background-color: #333;"></div><div class="card-body"><div class="skeleton skeleton-title mb-3" style="height: 24px; background-color: #333;"></div><div class="skeleton skeleton-text mb-2" style="width:80%; height: 16px; background-color: #333;"></div><div class="skeleton skeleton-text" style="width:50%; height: 16px; background-color: #333;"></div></div></div></div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="menuEmptyState" class="text-center py-5 d-none">
+                    <i class="bi bi-search display-1 text-muted mb-3"></i>
+                    <h3 class="font-playfair">We couldn't find that dish.</h3>
+                    <p class="text-muted">Try adjusting your search or filters.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ABOUT SECTION -->
+        <section class="about-section py-5 bg-darker text-light" id="aboutSection" style="background-color: #111;">
+            <div class="container py-5">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="Aurum Restaurant Interior" class="img-fluid rounded shadow-lg">
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="display-4 font-playfair fw-bold mb-4">Our Philosophy</h2>
+                        <div class="divider bg-gold mb-4" style="height: 2px; width: 60px;"></div>
+                        <p class="lead mb-4 fw-light">At Aurum, we believe that dining is an art form. We are dedicated to crafting culinary masterpieces that ignite the senses and leave a lasting impression.</p>
+                        <p class="mb-4 text-muted">Our award-winning chefs meticulously select the finest locally sourced ingredients, transforming them into dishes that celebrate both tradition and innovation. Every detail, from the ambient lighting to the personalized service, is curated to provide an unforgettable experience.</p>
+                        
+                        <div class="d-flex flex-column gap-3 mt-4">
+                            <div class="d-flex align-items-start gap-3">
+                                <i class="bi bi-star-fill text-gold fs-4 mt-1" style="color: #d4af37;"></i>
+                                <div>
+                                    <h5 class="font-playfair fw-bold mb-1">Award-Winning Chefs</h5>
+                                    <p class="text-muted mb-0">Masters of their craft, delivering excellence on every plate.</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start gap-3">
+                                <i class="bi bi-tree-fill text-gold fs-4 mt-1" style="color: #d4af37;"></i>
+                                <div>
+                                    <h5 class="font-playfair fw-bold mb-1">Locally Sourced Ingredients</h5>
+                                    <p class="text-muted mb-0">Fresh, seasonal produce directly from trusted local farms.</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start gap-3">
+                                <i class="bi bi-cup-hot-fill text-gold fs-4 mt-1" style="color: #d4af37;"></i>
+                                <div>
+                                    <h5 class="font-playfair fw-bold mb-1">Culinary Masterpieces</h5>
+                                    <p class="text-muted mb-0">Innovative flavors presented with artistic precision.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CONTACT SECTION -->
+        <section class="contact-section py-5 bg-dark text-light" id="contactSection">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <h2 class="display-4 font-playfair fw-bold mb-3">Contact & Reservations</h2>
+                    <div class="divider bg-gold mx-auto mb-4" style="height: 2px; width: 60px;"></div>
+                </div>
+
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <div class="contact-info bg-darker p-4 rounded border border-secondary h-100" style="background-color: #1a1a1a;">
+                            <h3 class="font-playfair mb-4">Get in Touch</h3>
+                            <ul class="list-unstyled d-flex flex-column gap-4 mb-0">
+                                <li class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-geo-alt fs-4 text-gold" style="color: #d4af37;"></i>
+                                    <div>
+                                        <strong class="d-block mb-1">Address</strong>
+                                        <span class="text-muted">123 Culinary Boulevard<br>Gastronomy District, NY 10001</span>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-telephone fs-4 text-gold" style="color: #d4af37;"></i>
+                                    <div>
+                                        <strong class="d-block mb-1">Phone</strong>
+                                        <span class="text-muted">+1 (555) 123-4567</span>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-envelope fs-4 text-gold" style="color: #d4af37;"></i>
+                                    <div>
+                                        <strong class="d-block mb-1">Email</strong>
+                                        <span class="text-muted">reservations@aurum.com</span>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-clock fs-4 text-gold" style="color: #d4af37;"></i>
+                                    <div>
+                                        <strong class="d-block mb-1">Hours</strong>
+                                        <span class="text-muted">Mon - Thu: 5:00 PM - 10:00 PM<br>Fri - Sun: 4:00 PM - 11:00 PM</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <form class="contact-form bg-darker p-4 rounded border border-secondary" style="background-color: #1a1a1a;" onsubmit="event.preventDefault();">
+                            <h3 class="font-playfair mb-4">Send us a Message</h3>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="contactName" class="form-label text-muted">Name</label>
+                                    <input type="text" class="form-control bg-dark border-secondary text-light" id="contactName" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactEmail" class="form-label text-muted">Email</label>
+                                    <input type="email" class="form-control bg-dark border-secondary text-light" id="contactEmail" placeholder="your@email.com" required>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="contactMessage" class="form-label text-muted">Message or Reservation Inquiry</label>
+                                <textarea class="form-control bg-dark border-secondary text-light" id="contactMessage" rows="5" placeholder="How can we help you?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-gold w-100 py-2">Submit Request</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. FOOTER -->
+    <footer class="footer-aurum bg-black text-light py-5 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <h3 class="font-playfair fw-bold mb-3">AURUM</h3>
+                    <p class="text-muted mb-0">Redefining fine dining through passion, artistry, and uncompromising quality.</p>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="#menuSection" class="text-muted text-decoration-none hover-gold">Our Menu</a></li>
+                        <li><a href="#aboutSection" class="text-muted text-decoration-none hover-gold">About Us</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#myOrdersModal" class="text-muted text-decoration-none hover-gold">My Orders</a></li>
+                        <li><a href="#contactSection" class="text-muted text-decoration-none hover-gold">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="mb-3">Connect With Us</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-muted fs-4 hover-gold" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-muted fs-4 hover-gold" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-muted fs-4 hover-gold" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center pt-4 border-top border-secondary">
+                <p class="text-muted small mb-0">Copyright © 2026 Aurum. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 7. CART OFFCANVAS -->
+    <div class="offcanvas offcanvas-end offcanvas-aurum bg-dark text-light border-start border-secondary" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title font-playfair" id="cartOffcanvasLabel">Your Order</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItems" class="flex-grow-1 overflow-auto mb-3">
+                <!-- Cart items injected by JS -->
+            </div>
+            
+            <div id="cartEmptyState" class="text-center my-auto py-5">
+                <i class="bi bi-cart-x display-4 text-muted mb-3 d-block"></i>
+                <p class="text-muted">Your cart is empty.</p>
+                <button class="btn btn-outline-gold mt-2" data-bs-dismiss="offcanvas" onclick="document.getElementById('menuSection').scrollIntoView({behavior: 'smooth'})">Browse Menu</button>
+            </div>
+
+            <div class="cart-summary-area mt-auto border-top border-secondary pt-3">
+                <div class="d-flex justify-content-between mb-2 text-muted">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3 fw-bold fs-5">
+                    <span>Total</span>
+                    <span id="cartTotal" class="text-gold" style="color: #d4af37;">$0.00</span>
+                </div>
+                <button id="checkoutBtn" class="btn btn-gold w-100 py-2" data-bs-toggle="modal" data-bs-target="#checkoutModal" data-bs-dismiss="offcanvas" disabled>Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. CHECKOUT MODAL -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-aurum bg-dark text-light border-secondary">
+                <div class="modal-header border-bottom border-secondary">
+                    <h5 class="modal-title font-playfair" id="checkoutModalLabel">Checkout</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <div class="col-md-5 order-md-last">
+                            <h6 class="font-playfair mb-3">Order Summary</h6>
+                            <div class="bg-darker p-3 rounded border border-secondary" style="background-color: #1a1a1a;" id="checkoutOrderSummary">
+                                <!-- Summary injected by JS -->
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <h6 class="font-playfair mb-3">Customer Information</h6>
+                            <form id="checkoutForm">
+                                <div class="mb-3">
+                                    <label for="checkoutName" class="form-label text-muted">Full Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control bg-dark border-secondary text-light" id="checkoutName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="checkoutEmail" class="form-label text-muted">Email Address <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control bg-dark border-secondary text-light" id="checkoutEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="checkoutPhone" class="form-label text-muted">Phone Number <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control bg-dark border-secondary text-light" id="checkoutPhone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="checkoutInstructions" class="form-label text-muted">Special Instructions (Optional)</label>
+                                    <textarea class="form-control bg-dark border-secondary text-light" id="checkoutInstructions" rows="2" placeholder="Allergies, preferences, etc."></textarea>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-secondary">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" form="checkoutForm" class="btn btn-gold px-4" id="placeOrderBtn">
+                        <span class="btn-text">Place Order</span>
+                        <span class="spinner-border spinner-border-sm d-none ms-2" role="status" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. ORDER CONFIRMATION MODAL -->
+    <div class="modal fade" id="orderConfirmationModal" tabindex="-1" aria-labelledby="orderConfirmationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-aurum bg-dark text-light border-secondary text-center p-4">
+                <div class="modal-body">
+                    <i class="bi bi-check-circle-fill text-success display-1 mb-4"></i>
+                    <h3 class="font-playfair mb-3">Order Placed Successfully!</h3>
+                    <p class="text-muted mb-4">Our chefs will begin preparing your order shortly.</p>
+                    
+                    <div class="bg-darker p-3 rounded border border-secondary mb-4 mx-auto" style="background-color: #1a1a1a; max-width: 300px;">
+                        <div class="mb-2">
+                            <span class="text-muted">Order Number:</span>
+                            <strong class="d-block fs-5" id="confirmOrderId">#000000</strong>
+                        </div>
+                        <div class="mb-2">
+                            <span class="text-muted">Total:</span>
+                            <strong class="d-block fs-5 text-gold" id="confirmOrderTotal" style="color: #d4af37;">$0.00</strong>
+                        </div>
+                        <div>
+                            <span class="badge bg-secondary">Pending</span>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex flex-column gap-2">
+                        <button type="button" class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#myOrdersModal" data-bs-dismiss="modal">View My Orders</button>
+                        <button type="button" class="btn btn-outline-light w-100" data-bs-dismiss="modal">Continue Browsing</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. MY ORDERS MODAL -->
+    <div class="modal fade" id="myOrdersModal" tabindex="-1" aria-labelledby="myOrdersModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content modal-aurum bg-dark text-light border-secondary">
+                <div class="modal-header border-bottom border-secondary">
+                    <h5 class="modal-title font-playfair" id="myOrdersModalLabel">My Orders</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="ordersLoadingState" class="text-center py-4">
+                        <div class="spinner-border text-gold" style="color: #d4af37;" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Loading your orders...</p>
+                    </div>
+                    
+                    <div id="myOrdersContainer" class="d-flex flex-column gap-3 d-none">
+                        <!-- Orders injected by JS -->
+                    </div>
+
+                    <div id="ordersEmptyState" class="text-center py-5 d-none">
+                        <i class="bi bi-receipt display-4 text-muted mb-3 d-block"></i>
+                        <p class="text-muted fs-5">You haven't placed any orders yet.</p>
+                        <button class="btn btn-outline-gold mt-2" data-bs-dismiss="modal" onclick="document.getElementById('menuSection').scrollIntoView({behavior: 'smooth'})">Explore Menu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 11. TOAST CONTAINER -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" style="z-index: 1090;">
+        <!-- Toasts injected by JS -->
+    </div>
+
+    <!-- 12. SEARCH MODAL -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body p-0">
+                    <div class="input-group input-group-lg shadow-lg">
+                        <span class="input-group-text bg-dark border-secondary text-light"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control bg-dark border-secondary text-light fs-4 py-3" id="globalSearchInput" placeholder="Search for dishes, categories..." autofocus>
+                        <button class="btn btn-dark border-secondary" type="button" data-bs-dismiss="modal"><i class="bi bi-x-lg"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- App Scripts -->
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>
